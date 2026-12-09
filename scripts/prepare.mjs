@@ -15,6 +15,10 @@ const END_PAUSE_SEC = 0.3;
 const EPISODES_DIR = 'src/episodes';
 const AUDIO_EXT = ['wav', 'mp3', 'm4a', 'ogg'];
 const required = process.argv[2];
+if (required !== undefined && !/^[a-z0-9-]+$/.test(required)) {
+  console.error('GAGAL   Nama episode hanya boleh huruf kecil, angka, dan tanda hubung');
+  process.exit(1);
+}
 
 const probeSeconds = (file) => {
   const out = execFileSync(

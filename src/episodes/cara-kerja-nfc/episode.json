@@ -1,6 +1,11 @@
 {
   "title": "Cara Kerja NFC",
   "audioDir": "voice",
+  "tts": {
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Kore",
+    "style": "Kamu lagi ngobrol dengan teman dan baru saja tahu hal keren tentang ini. Santai, spontan, menekan satu kata penting di tiap kalimat, tempo sedang. Jangan terdengar seperti membaca naskah."
+  },
   "scenes": [
     {
       "text": "Kartu NFC ini tidak punya baterai. Lalu, dari mana dia dapat listrik?",

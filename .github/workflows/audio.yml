@@ -1,0 +1,83 @@
+name: Buat audio
+
+# Cara pakai: tab Actions > "Buat audio" > Run workflow.
+#   episode = nama folder di src/episodes (contoh: cara-kerja-nfc)
+#   scenes  = opsional, adegan yang dibuat ulang (contoh: 2,5). Kosong = semua adegan
+#   takes   = jumlah take per adegan (2 disarankan, pilih yang paling natural)
+# Hasil:
+#   - Take 1 otomatis disimpan ke repo sebagai scene<N>.wav (dipakai render).
+#   - Semua take ada di Artifacts (zip) untuk didengarkan. Mau take lain? Ganti file
+#     scene<N>.wav di repo dengan take pilihanmu (Add file > Upload files).
+# Butuh secret GEMINI_API_KEY: Settings > Secrets and variables > Actions > New repository secret.
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Nama folder episode di src/episodes (contoh: cara-kerja-nfc)"
+        required: true
+      scenes:
+        description: "Opsional: adegan yang dibuat ulang, contoh 2,5. Kosong = semua adegan (menimpa audio yang ada)"
+        required: false
+        default: ""
+      takes:
+        description: "Jumlah take per adegan (1-5)"
+        required: false
+        default: "2"
+
+# Satu perintah tulis ke repo pada satu waktu, supaya commit audio tidak bertabrakan.
+concurrency:
+  group: repo-writes
+
+permissions:
+  contents: write
+
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      EPISODE: ${{ inputs.episode }}
+      SCENES: ${{ inputs.scenes }}
+      TAKES: ${{ inputs.takes }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Pastikan API key tersedia
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::error::Secret GEMINI_API_KEY belum diisi. Settings > Secrets and variables > Actions > New repository secret."
+            exit 1
+          fi
+
+      - name: Buat audio
+        run: |
+          args=("$EPISODE" --takes "$TAKES")
+          if [ -n "$SCENES" ]; then
+            args+=(--scenes "$SCENES")
+          fi
+          node scripts/tts.mjs "${args[@]}"
+
+      - name: Simpan audio ke repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public
+          if git diff --cached --quiet; then
+            echo "Tidak ada perubahan audio."
+          else
+            git commit -m "audio($EPISODE): buat narasi dengan Gemini TTS"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audio-${{ inputs.episode }}
+          path: out/audio/${{ inputs.episode }}/*.wav
+          retention-days: 14

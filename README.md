@@ -15,14 +15,24 @@ src/episodes/<slug>/              satu folder per episode
     timing.json                   otomatis (durasi dari audio)
 src/episodes/registry.ts          otomatis (daftar episode)
 public/episodes/<slug>/voice/     audio scene1..N
+scripts/tts.mjs                   membuat audio narasi (Gemini TTS) dari episode.json
 scripts/prepare.mjs               membuat timing.json dan registry.ts
-.github/workflows/render.yml      render di cloud (Run workflow)
+.github/workflows/audio.yml       buat audio di cloud (Run workflow)
+.github/workflows/render.yml      render video di cloud (Run workflow)
 ```
+
+## Alur produksi
+
+1. `episode.json` (narasi, subtitle, caption) dibuat di repo.
+2. Actions > **Buat audio** (butuh secret `GEMINI_API_KEY`).
+3. Kode visual `Episode.tsx` dibuat di AI Studio (Hydrogen) dengan `docs/ENGINE-PROMPT.md`, lalu ditempel ke repo.
+4. Actions > **Render episode** > unduh video dan caption.
 
 ## Perintah lokal (opsional, laptop tidak wajib)
 
 ```
 npm ci
+GEMINI_API_KEY=... node scripts/tts.mjs <slug>   # buat audio (opsional, bisa lewat Actions)
 node scripts/prepare.mjs          # butuh ffprobe (ffmpeg)
 npm run dev                       # pratinjau di browser
 npm run lint                      # cek tipe

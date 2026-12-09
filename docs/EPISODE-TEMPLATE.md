@@ -8,7 +8,7 @@ Ganti `<slug>` dengan nama folder: huruf kecil dan tanda hubung (contoh: `cara-k
 | Apa | Letak | Dibuat oleh |
 |---|---|---|
 | Teks narasi dan subtitle | `src/episodes/<slug>/episode.json` | Claude (chat), kamu salin |
-| Audio narasi | `public/episodes/<slug>/voice/scene1.wav` ... `sceneN.wav` | Kamu (TTS), upload |
+| Audio narasi | `public/episodes/<slug>/voice/scene1.wav` ... `sceneN.wav` | Workflow "Buat audio" (Gemini TTS), atau upload manual |
 | Kode visual 3D | `src/episodes/<slug>/Episode.tsx` + file pendukung | Hydrogen di AI Studio |
 | Durasi, registry | `timing.json`, `registry.ts` | Otomatis oleh workflow |
 
@@ -51,21 +51,40 @@ akan dipecah otomatis per tanda baca.
 
 ## Langkah 3. Audio
 
-Buat audio per adegan di AI Studio (Gemini TTS). Saran supaya tidak kaku:
-- Model `gemini-3.8-flash-tts`.
-- Style: "Kamu lagi ngobrol dengan teman dan baru tahu hal keren tentang ini. Santai, spontan,
-  menekan satu kata penting. Jangan seperti membaca naskah."
-- Buat 2-3 take per adegan, pilih yang paling natural.
+### Cara A (otomatis di repo, disarankan)
 
-Upload: buka repo di GitHub > masuk ke folder `public/episodes/` > Add file > Create new file >
-ketik `<slug>/voice/.gitkeep` > commit. Lalu masuk ke folder itu > Add file > Upload files > seret
-semua audio. Nama wajib `scene1`, `scene2`, dst. (wav, mp3, m4a, atau ogg).
+Sekali saja: buat API key di AI Studio, lalu simpan di repo: Settings > Secrets and variables >
+Actions > New repository secret, nama `GEMINI_API_KEY`.
+
+Tiap episode: tab **Actions** > **Buat audio** > **Run workflow** > isi `episode` = `<slug>`
+(takes = 2). Workflow membuat narasi dari `episode.json` dengan Gemini TTS, lalu:
+- Take 1 otomatis tersimpan di repo sebagai `scene1.wav` ... `sceneN.wav` (dipakai render).
+- Semua take ada di **Artifacts** run itu (zip). Dengarkan, dan kalau ada take lain yang lebih
+  natural, ganti file `sceneN.wav` di repo dengan take pilihanmu (Add file > Upload files).
+- Adegan tertentu saja yang mau diulang? Isi kolom `scenes`, contoh `2,5`.
+
+Suara dan gaya bicara diatur di blok `tts` pada `episode.json` (opsional):
+
+```json
+"tts": { "voice": "Kore", "style": "Santai, spontan, seperti ngobrol dengan teman." }
+```
+
+Satu adegan bisa punya `"style"` sendiri yang menimpa style global. Teks yang dibacakan harus
+bersih: tanpa catatan dalam kurung, karena model membaca teks apa adanya.
+
+### Cara B (manual di AI Studio)
+
+Buat audio per adegan di AI Studio (Gemini TTS, model `gemini-3.8-flash-tts`), lalu upload:
+buka repo di GitHub > folder `public/episodes/` > Add file > Create new file > ketik
+`<slug>/voice/.gitkeep` > commit. Masuk ke folder itu > Add file > Upload files > seret semua audio.
+Nama wajib `scene1`, `scene2`, dst. (wav, mp3, m4a, atau ogg).
 
 ## Langkah 4. Kode video di AI Studio
 
 Sekali saja: tempel `docs/ENGINE-PROMPT.md` ke System instructions.
 
-Tiap episode, lampirkan file audio `scene1..N` berurutan dan file referensi gaya
+Tiap episode, lampirkan file audio `scene1..N` berurutan (unduh dari folder `voice` di repo atau
+dari Artifacts workflow audio) dan file referensi gaya
 (dari episode yang sudah disetujui; unduh dari GitHub):
 - `src/lib/EpisodeShell.tsx`
 - `src/episodes/cara-kerja-nfc/Episode.tsx`
