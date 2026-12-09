@@ -1,13 +1,21 @@
 name: Render episode
 
+# Cara pakai: tab Actions > "Render episode" > Run workflow.
+#   episode = nama folder di src/episodes (contoh: cara-kerja-nfc)
+#   mode    = preview (setengah resolusi, cepat) atau final (kualitas upload)
+#   frames  = opsional, rentang frame untuk tes cepat (contoh 0-149)
+# Hasil: tab run > bagian Artifacts > unduh video dan caption.
+# Repo harus PUBLIC agar runner standar gratis dan tanpa batas menit.
+
 on:
   workflow_dispatch:
     inputs:
       episode:
-        description: "Nama folder episode di src/episodes (contoh: nfc-cara-kerja)"
+        description: "Nama folder episode di src/episodes (contoh: cara-kerja-nfc)"
         required: true
+        default: "cara-kerja-nfc"
       mode:
-        description: "preview = resolusi setengah, final = kualitas upload"
+        description: "preview = setengah resolusi, final = kualitas upload"
         type: choice
         options: [preview, final]
         default: preview
@@ -34,19 +42,22 @@ jobs:
 
       - run: npm ci
 
-      - name: Pasang ffmpeg (untuk ffprobe)
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Pasang ffmpeg (untuk membaca durasi audio)
+        run: |
+          if ! command -v ffprobe >/dev/null; then
+            sudo apt-get update && sudo apt-get install -y ffmpeg
+          fi
 
-      - name: Hitung durasi audio dan daftar episode
+      - name: Siapkan episode (durasi audio, registry, caption)
         run: node scripts/prepare.mjs "$EPISODE"
 
-      - name: Pastikan browser headless tersedia
+      - name: Siapkan browser headless
         run: npx remotion browser ensure
 
       - name: Render
         run: |
           mkdir -p out
-          args=(src/index.ts "$EPISODE" "out/${EPISODE}-${MODE}.mp4")
+          args=(src/index.ts "$EPISODE" "out/${EPISODE}-${MODE}.mp4" --gl=swangle --timeout=60000)
           if [ "$MODE" = "preview" ]; then
             args+=(--scale=0.5)
           else
@@ -55,12 +66,11 @@ jobs:
           if [ -n "$FRAMES" ]; then
             args+=(--frames="$FRAMES")
           fi
-          # Jika muncul error WebGL di runner, coba tambahkan: args+=(--gl=swangle)
           npx remotion render "${args[@]}"
           ls -lh out
 
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ inputs.episode }}-${{ inputs.mode }}
-          path: out/*.mp4
+          path: out/*
           retention-days: 7

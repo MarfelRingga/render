@@ -1,17 +1,24 @@
 import React from 'react';
 import { Composition } from 'remotion';
-import { EPISODE_FPS, TOTAL_EPISODE_FRAMES } from './lib/EpisodeShell';
-import { Main } from './Main';
+import { EpisodeRunner } from './EpisodeRunner';
+import { episodes } from './episodes/registry';
 
+// Satu Composition per episode. ID composition = nama folder episode (slug).
 export const RemotionRoot: React.FC = () => {
   return (
-    <Composition
-      id="Main"
-      component={Main}
-      durationInFrames={TOTAL_EPISODE_FRAMES}
-      fps={EPISODE_FPS}
-      width={1080}
-      height={1920}
-    />
+    <>
+      {episodes.map((e) => (
+        <Composition
+          key={e.id}
+          id={e.id}
+          component={EpisodeRunner}
+          defaultProps={{ slug: e.id }}
+          durationInFrames={e.timing.totalFrames}
+          fps={e.timing.fps}
+          width={1080}
+          height={1920}
+        />
+      ))}
+    </>
   );
 };

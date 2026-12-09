@@ -1,0 +1,91 @@
+{
+  "fps": 30,
+  "totalFrames": 1852,
+  "scenes": [
+    {
+      "id": 1,
+      "text": "Kartu NFC ini tidak punya baterai. Lalu, dari mana dia dapat listrik?",
+      "subtitle": [
+        "Kartu NFC ini tidak punya baterai.",
+        "Lalu, dari mana dia dapat listrik?"
+      ],
+      "seconds": 5.16,
+      "speechFrames": 155,
+      "startFrame": 0,
+      "frames": 164,
+      "audioFile": "voice/scene1.wav"
+    },
+    {
+      "id": 2,
+      "text": "Jawabannya ada di perangkat yang kamu tempelkan. Di dalam ponsel atau pembaca kartu, ada kumparan yang dialiri arus bolak-balik, tiga belas koma lima enam megahertz. Arus itu menciptakan medan magnet yang terus berubah-ubah.",
+      "subtitle": [
+        "Jawabannya ada di perangkat\nyang kamu tempelkan.",
+        "Di dalam ponsel atau pembaca kartu,\nada kumparan yang dialiri",
+        "arus bolak-balik,\ntiga belas koma lima enam megahertz.",
+        "Arus itu menciptakan medan magnet\nyang terus berubah-ubah."
+      ],
+      "seconds": 14.36,
+      "speechFrames": 431,
+      "startFrame": 164,
+      "frames": 440,
+      "audioFile": "voice/scene2.wav"
+    },
+    {
+      "id": 3,
+      "text": "Di dalam kartu, ada antena kecil berbentuk kumparan. Medan magnet yang berubah tadi menembus kumparan itu, dan memunculkan listrik. Prinsipnya sama seperti transformator.",
+      "subtitle": [
+        "Di dalam kartu, ada antena kecil\nberbentuk kumparan.",
+        "Medan magnet yang berubah tadi\nmenembus kumparan itu,",
+        "dan memunculkan listrik.",
+        "Prinsipnya sama seperti transformator."
+      ],
+      "seconds": 11.08,
+      "speechFrames": 332,
+      "startFrame": 604,
+      "frames": 341,
+      "audioFile": "voice/scene3.wav"
+    },
+    {
+      "id": 4,
+      "text": "Listrik bolak-balik itu disearahkan, lalu ditampung sebentar di kapasitor. Begitu cukup, chip kecil di dalam kartu pun menyala.",
+      "subtitle": [
+        "Listrik bolak-balik itu disearahkan,",
+        "lalu ditampung sebentar di kapasitor.",
+        "Begitu cukup, chip kecil\ndi dalam kartu pun menyala."
+      ],
+      "seconds": 8.88,
+      "speechFrames": 266,
+      "startFrame": 945,
+      "frames": 275,
+      "audioFile": "voice/scene4.wav"
+    },
+    {
+      "id": 5,
+      "text": "Setelah itu, chip membalas dengan cara unik. Dia sedikit mengubah beban pada kumparannya, dan perubahan kecil itu terbaca oleh pembaca kartu sebagai data.",
+      "subtitle": [
+        "Setelah itu, chip membalas\ndengan cara unik.",
+        "Dia sedikit mengubah beban\npada kumparannya,",
+        "dan perubahan kecil itu terbaca\noleh pembaca kartu sebagai data."
+      ],
+      "seconds": 9.92,
+      "speechFrames": 298,
+      "startFrame": 1220,
+      "frames": 307,
+      "audioFile": "voice/scene5.wav"
+    },
+    {
+      "id": 6,
+      "text": "Karena itu, jaraknya cuma beberapa sentimeter. Makin jauh, medan magnetnya makin lemah, dan energinya tidak cukup. Follow untuk sains teknologi sehari-hari lainnya.",
+      "subtitle": [
+        "Karena itu, jaraknya\ncuma beberapa sentimeter.",
+        "Makin jauh, medan magnetnya\nmakin lemah, dan energinya tidak cukup.",
+        "Follow untuk sains teknologi\nsehari-hari lainnya."
+      ],
+      "seconds": 10.52,
+      "speechFrames": 316,
+      "startFrame": 1527,
+      "frames": 325,
+      "audioFile": "voice/scene6.wav"
+    }
+  ]
+}

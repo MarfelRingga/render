@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useMemo } from 'react';
+import React, { createContext, useContext } from 'react';
 import { loadFont as loadJetBrainsMono } from '@remotion/google-fonts/JetBrainsMono';
 import { loadFont as loadSpaceGrotesk } from '@remotion/google-fonts/SpaceGrotesk';
 import {
@@ -76,110 +76,16 @@ export interface SceneState extends SceneMeta {
   readonly active: boolean;
 }
 
-const FPS = 30;
-const END_PAUSE_SEC = 0.3;
-
-const RAW_SCENES = [
-  {
-    id: 1,
-    audioFile: 'voice/scene1.wav',
-    seconds: 5.16,
-    text: 'Kartu NFC ini tidak punya baterai. Lalu, dari mana dia dapat listrik?',
-    subtitle: [
-      'Kartu NFC ini tidak punya baterai.',
-      'Lalu, dari mana dia dapat listrik?',
-    ],
-  },
-  {
-    id: 2,
-    audioFile: 'voice/scene2.wav',
-    seconds: 14.36,
-    text: 'Jawabannya ada di perangkat yang kamu tempelkan. Di dalam ponsel atau pembaca kartu, ada kumparan yang dialiri arus bolak-balik, tiga belas koma lima enam megahertz. Arus itu menciptakan medan magnet yang terus berubah-ubah.',
-    subtitle: [
-      'Jawabannya ada di perangkat\nyang kamu tempelkan.',
-      'Di dalam ponsel atau pembaca kartu,\nada kumparan yang dialiri',
-      'arus bolak-balik,\ntiga belas koma lima enam megahertz.',
-      'Arus itu menciptakan medan magnet\nyang terus berubah-ubah.',
-    ],
-  },
-  {
-    id: 3,
-    audioFile: 'voice/scene3.wav',
-    seconds: 11.08,
-    text: 'Di dalam kartu, ada antena kecil berbentuk kumparan. Medan magnet yang berubah tadi menembus kumparan itu, dan memunculkan listrik. Prinsipnya sama seperti transformator.',
-    subtitle: [
-      'Di dalam kartu, ada antena kecil\nberbentuk kumparan.',
-      'Medan magnet yang berubah tadi\nmenembus kumparan itu,',
-      'dan memunculkan listrik.',
-      'Prinsipnya sama seperti transformator.',
-    ],
-  },
-  {
-    id: 4,
-    audioFile: 'voice/scene4.wav',
-    seconds: 8.88,
-    text: 'Listrik bolak-balik itu disearahkan, lalu ditampung sebentar di kapasitor. Begitu cukup, chip kecil di dalam kartu pun menyala.',
-    subtitle: [
-      'Listrik bolak-balik itu disearahkan,',
-      'lalu ditampung sebentar di kapasitor.',
-      'Begitu cukup, chip kecil\ndi dalam kartu pun menyala.',
-    ],
-  },
-  {
-    id: 5,
-    audioFile: 'voice/scene5.wav',
-    seconds: 9.92,
-    text: 'Setelah itu, chip membalas dengan cara unik. Dia sedikit mengubah beban pada kumparannya, dan perubahan kecil itu terbaca oleh pembaca kartu sebagai data.',
-    subtitle: [
-      'Setelah itu, chip membalas\ndengan cara unik.',
-      'Dia sedikit mengubah beban\npada kumparannya,',
-      'dan perubahan kecil itu terbaca\noleh pembaca kartu sebagai data.',
-    ],
-  },
-  {
-    id: 6,
-    audioFile: 'voice/scene6.wav',
-    seconds: 10.52,
-    text: 'Karena itu, jaraknya cuma beberapa sentimeter. Makin jauh, medan magnetnya makin lemah, dan energinya tidak cukup. Follow untuk sains teknologi sehari-hari lainnya.',
-    subtitle: [
-      'Karena itu, jaraknya\ncuma beberapa sentimeter.',
-      'Makin jauh, medan magnetnya\nmakin lemah, dan energinya tidak cukup.',
-      'Follow untuk sains teknologi\nsehari-hari lainnya.',
-    ],
-  },
-] as const;
-
-let frameCursor = 0;
-const SCENES: readonly SceneMeta[] = RAW_SCENES.map((raw) => {
-  const speechFrames = Math.round(raw.seconds * FPS);
-  const frames = Math.round((raw.seconds + END_PAUSE_SEC) * FPS);
-  const startFrame = frameCursor;
-  frameCursor += frames;
-  return {
-    id: raw.id,
-    text: raw.text,
-    subtitle: raw.subtitle,
-    seconds: raw.seconds,
-    speechFrames,
-    startFrame,
-    frames,
-    audioFile: raw.audioFile,
-  };
-});
-
-export const TOTAL_EPISODE_FRAMES = frameCursor;
-export const EPISODE_FPS = FPS;
-
-const DEFAULT_TIMING: TimingInfo = {
-  fps: FPS,
-  totalFrames: TOTAL_EPISODE_FRAMES,
-  scenes: SCENES,
-};
-
-const TimingContext = createContext<TimingInfo>(DEFAULT_TIMING);
+// Timing tidak ditulis di sini. Dibuat otomatis oleh scripts/prepare.mjs
+// dari episode.json dan durasi file audio, lalu dikirim lewat prop `timing`.
+const TimingContext = createContext<TimingInfo | null>(null);
 
 export const useTiming = (): TimingInfo => {
-  return useContext(TimingContext);
+  const timing = useContext(TimingContext);
+  if (!timing) {
+    throw new Error('useTiming harus dipakai di dalam <EpisodeShell timing={...}>');
+  }
+  return timing;
 };
 
 export const useScene = (index: number): SceneState => {
@@ -277,9 +183,10 @@ const ShellSubtitle: React.FC<{ scene: SceneMeta }> = ({ scene }) => {
   );
 };
 
-export const EpisodeShell: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const timing = useMemo(() => DEFAULT_TIMING, []);
-
+export const EpisodeShell: React.FC<{ timing: TimingInfo; children: React.ReactNode }> = ({
+  timing,
+  children,
+}) => {
   return (
     <TimingContext.Provider value={timing}>
       <AbsoluteFill

@@ -1,0 +1,57 @@
+{
+  "title": "Cara Kerja NFC",
+  "audioDir": "voice",
+  "scenes": [
+    {
+      "text": "Kartu NFC ini tidak punya baterai. Lalu, dari mana dia dapat listrik?",
+      "subtitle": [
+        "Kartu NFC ini tidak punya baterai.",
+        "Lalu, dari mana dia dapat listrik?"
+      ]
+    },
+    {
+      "text": "Jawabannya ada di perangkat yang kamu tempelkan. Di dalam ponsel atau pembaca kartu, ada kumparan yang dialiri arus bolak-balik, tiga belas koma lima enam megahertz. Arus itu menciptakan medan magnet yang terus berubah-ubah.",
+      "subtitle": [
+        "Jawabannya ada di perangkat\nyang kamu tempelkan.",
+        "Di dalam ponsel atau pembaca kartu,\nada kumparan yang dialiri",
+        "arus bolak-balik,\ntiga belas koma lima enam megahertz.",
+        "Arus itu menciptakan medan magnet\nyang terus berubah-ubah."
+      ]
+    },
+    {
+      "text": "Di dalam kartu, ada antena kecil berbentuk kumparan. Medan magnet yang berubah tadi menembus kumparan itu, dan memunculkan listrik. Prinsipnya sama seperti transformator.",
+      "subtitle": [
+        "Di dalam kartu, ada antena kecil\nberbentuk kumparan.",
+        "Medan magnet yang berubah tadi\nmenembus kumparan itu,",
+        "dan memunculkan listrik.",
+        "Prinsipnya sama seperti transformator."
+      ]
+    },
+    {
+      "text": "Listrik bolak-balik itu disearahkan, lalu ditampung sebentar di kapasitor. Begitu cukup, chip kecil di dalam kartu pun menyala.",
+      "subtitle": [
+        "Listrik bolak-balik itu disearahkan,",
+        "lalu ditampung sebentar di kapasitor.",
+        "Begitu cukup, chip kecil\ndi dalam kartu pun menyala."
+      ]
+    },
+    {
+      "text": "Setelah itu, chip membalas dengan cara unik. Dia sedikit mengubah beban pada kumparannya, dan perubahan kecil itu terbaca oleh pembaca kartu sebagai data.",
+      "subtitle": [
+        "Setelah itu, chip membalas\ndengan cara unik.",
+        "Dia sedikit mengubah beban\npada kumparannya,",
+        "dan perubahan kecil itu terbaca\noleh pembaca kartu sebagai data."
+      ]
+    },
+    {
+      "text": "Karena itu, jaraknya cuma beberapa sentimeter. Makin jauh, medan magnetnya makin lemah, dan energinya tidak cukup. Follow untuk sains teknologi sehari-hari lainnya.",
+      "subtitle": [
+        "Karena itu, jaraknya\ncuma beberapa sentimeter.",
+        "Makin jauh, medan magnetnya\nmakin lemah, dan energinya tidak cukup.",
+        "Follow untuk sains teknologi\nsehari-hari lainnya."
+      ]
+    }
+  ],
+  "caption": "Kartu NFC nggak punya baterai, tapi bisa nyala. Ini cara kerjanya.",
+  "hashtags": ["#nfc", "#sains", "#teknologi", "#fisika"]
+}
